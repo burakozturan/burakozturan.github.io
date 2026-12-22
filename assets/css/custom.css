@@ -1,0 +1,55 @@
+/* Site look: warm background, serif headings, round photo, link pills. */
+:root { --c-ink:#1c2430; --c-soft:#5d6778; --c-line:#e6e2da; --c-bg:#fbfaf7; --c-card:#fff; --c-accent:#1f4e79; }
+html[data-theme="dark"] { --c-ink:#e8e6e1; --c-soft:#a7afbd; --c-line:#333a45; --c-bg:#171b22; --c-card:#1f242d; --c-accent:#8fbfe8; }
+
+html body, html .masthead, html .greedy-nav, html .page__footer { background:var(--c-bg); color:var(--c-ink); }
+html body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+html .masthead, html .page__footer { border-color:var(--c-line); }
+html .page__content a, html .archive a, html .sidebar a { color:var(--c-accent); }
+html .page__title, html .archive__item-title, html .author__name { font-family:Georgia,"Times New Roman",serif; font-weight:400; }
+html .page__content h2, html .archive h2:not(.archive__item-title) { font-size:.8em; letter-spacing:.12em; text-transform:uppercase; color:var(--c-accent); border-bottom:0; }
+html .archive hr { display:none; }
+html .archive__item { border-top:1px solid var(--c-line); padding:.6em 0; }
+html .archive__item-title { font-size:1.05em; margin:.2em 0; }
+html .archive__item p { color:var(--c-soft); }
+html .author__avatar img { border-radius:50%; border:0; padding:0; aspect-ratio:1; object-fit:cover; }
+html .author__bio { color:var(--c-soft); }
+html .author__urls .author__cv { display:none; }
+html body:has(.selected-work) .author__urls .author__cv { display:block; }
+
+/* Home page: one centred column with the profile across the top */
+html body:has(.selected-work) #main { max-width:760px; margin:0 auto; }
+body:has(.selected-work) #main .sidebar { position:static !important; float:none; width:100%; opacity:1; max-width:none; padding:2.5em 1em 0 !important; margin:0; height:auto; overflow:visible; }
+body:has(.selected-work) .sidebar > div { display:grid; grid-template-columns:150px 1fr; column-gap:2em; align-items:center; }
+body:has(.selected-work) .author__avatar { grid-row:span 2; display:block; width:150px; }
+body:has(.selected-work) .author__avatar img { width:150px; max-width:150px; }
+body:has(.selected-work) .author__content { display:block; padding:0; align-self:end; }
+body:has(.selected-work) .author__name { font-size:2.4em; margin:0; }
+body:has(.selected-work) .author__bio { font-size:1em; margin:.3em 0 0; }
+body:has(.selected-work) .author__urls-wrapper { display:block; align-self:start; margin-top:.8em; }
+body:has(.selected-work) .author__urls-wrapper button { display:none; }
+body:has(.selected-work) .author__urls { display:flex !important; flex-wrap:wrap; gap:.5em; position:static; border:0; box-shadow:none; background:none; padding:0; margin:0; }
+body:has(.selected-work) .author__urls:before, body:has(.selected-work) .author__urls:after { display:none; }
+body:has(.selected-work) .author__urls li { display:none; margin:0; padding:0; }
+body:has(.selected-work) .author__urls li:has(a) { display:block; }
+body:has(.selected-work) .author__urls li:has(a[href="https://burakozturan.com"]) { display:none; }
+body:has(.selected-work) .author__urls a { display:block; padding:.25em .9em; border:1px solid var(--c-line); border-radius:999px; background:var(--c-card); font-size:.85em; text-decoration:none; }
+body:has(.selected-work) .page { float:none; width:100%; padding:0 1em; margin:0; }
+body:has(.selected-work) .page__title { display:none; }
+.selected-work ul { list-style:none; padding:0; }
+.selected-work li { display:grid; grid-template-columns:3.5em 1fr; gap:.8em; border-top:1px solid var(--c-line); padding:.8em 0; margin:0; }
+.selected-work span, .selected-work small { color:var(--c-soft); font-size:.85em; }
+.selected-work small { display:block; }
+
+@media (max-width:600px) {
+  body:has(.selected-work) .sidebar > div { grid-template-columns:1fr; }
+  body:has(.selected-work) .author__avatar { grid-row:auto; }
+}
+
+/* Theme variables, so the masthead and menus take the same background */
+html:root, html[data-theme="dark"] { --global-bg-color:var(--c-bg); }
+html .masthead .greedy-nav, html .masthead .visible-links, html .masthead .visible-links li { background:var(--c-bg); }
+html body .sidebar .author__content .author__name { font-family:Georgia,"Times New Roman",serif; font-weight:400; }
+body:has(.selected-work) .page__content > p:first-of-type { margin-top:2em; }
+/* Home page keeps location and affiliation visible, above the link pills */
+html body:has(.selected-work) .author__urls li:not(:has(a)) { display:block; flex-basis:100%; color:var(--c-soft); font-size:.9em; }
