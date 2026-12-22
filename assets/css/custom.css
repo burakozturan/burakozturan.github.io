@@ -55,3 +55,5 @@ body:has(.selected-work) .page__content > p:first-of-type { margin-top:2em; }
 html body:has(.selected-work) .author__urls li:not(:has(a)) { display:block; flex-basis:100%; color:var(--c-soft); font-size:.9em; }
 /* Long affiliation lines wrap inside the sidebar */
 html body .sidebar .author__urls li, html body .sidebar .author__urls a { white-space:normal; overflow-wrap:anywhere; }
+/* The affiliation line shows on the home page only; it crowds the narrow sidebar elsewhere */
+html body:not(:has(.selected-work)) .sidebar .author__urls li:has(.fa-building-columns) { display:none !important; }
