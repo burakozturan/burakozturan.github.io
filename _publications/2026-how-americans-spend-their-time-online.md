@@ -1,7 +1,7 @@
 ---
 title: "How Americans Spend Their Time Online"
 collection: publications
-category: manuscripts
+category: reports
 permalink: /publication/how-americans-spend-their-time-online/
 excerpt: "Analyzes desktop browsing data from the National Internet Observatory to examine where Americans spend their time online, across platforms, companies, and age groups."
 date: 2026-05-12
